@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trichy Tourism</title>
+    <style>
+        /* 1. Reset and Background */
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            /* Replace the URL with your actual image path */
+            background: url("/static/images/Trichy.jpg") no-repeat center center fixed;
+            background-size: cover;
+        }
+
+        /* 2. The Dark Overlay to make text readable */
+        .overlay {
+            background: rgba(0, 0, 0, 0.6); /* Adjust darkness here */
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center; /* Centers content vertically */
+            align-items: center;     /* Centers content horizontally */
+            color: white;
+            text-align: center;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        /* 3. Header Styling */
+        .header h1 {
+            font-size: clamp(2rem, 8vw, 4rem); /* Responsive font size */
+            margin: 0;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        /* 4. Action Buttons (Login/Guest) */
+        .top-actions {
+            margin-bottom: 40px;
+        }
+
+        .btn-secondary {
+            display: inline-block;
+            background: #ffffff;
+            color: #1f2937;
+            padding: 12px 25px;
+            margin: 5px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .btn-secondary:hover {
+            background: #4a60d4;
+            color: white;
+        }
+
+        /* 5. Main Menu Icons */
+        .menu {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            max-width: 1000px;
+        }
+
+        .menu a {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 160px;
+            height: 100px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 12px;
+            text-decoration: none;
+            color: #333;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            transition: transform 0.2s, background 0.2s;
+        }
+
+        .menu a:hover {
+            transform: translateY(-5px);
+            background: #e8e8ff;
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 600px) {
+            .menu a {
+                width: 140px;
+                height: 80px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="overlay">
+
+    <div class="header">
+        <h1>🏛 Trichy Tourism</h1>
+        <p>Explore the Heart of Tamil Nadu</p>
+    </div>
+
+    <div class="top-actions">
+        <a href="/login" class="btn-secondary">Login</a>
+        <a href="/guest" class="btn-secondary">Continue as Guest</a>
+    </div>
+
+    <div class="menu">
+        <a href="/home"><span>🏠</span>Home →</a>
+    </div>
+
+</div>
+
+</body>
+</html>

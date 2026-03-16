@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>{{ place.name }}</title>
+
+<style>
+
+/* RESET */
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial;
+}
+
+/* HEADER */
+.header{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:70px;
+background:#0a4c8a;
+color:white;
+display:flex;
+align-items:center;
+padding-left:220px;
+z-index:1000;
+}
+
+.header h1{
+font-size:28px;
+}
+
+.back-btn{
+position:absolute;
+right:20px;
+background:white;
+color:#0a4c8a;
+border:none;
+padding:8px 15px;
+font-weight:bold;
+cursor:pointer;
+}
+
+/* SIDEBAR */
+
+.sidebar{
+position:fixed;
+top:70px;
+left:0;
+width:200px;
+height:calc(100vh - 70px);
+background:#f2f2f2;
+}
+
+.sidebar a{
+display:block;
+padding:15px;
+color:white;
+text-decoration:none;
+font-weight:bold;
+text-align:center;
+}
+
+.home{background:#4CAF50;}
+.info{background:#2196F3;}
+.facility{background:#FF9800;}
+.route{background:#FF6666;}
+.contact{background:#9C27B0;}
+
+/* MAIN CONTENT */
+
+.content{
+margin-left:200px;
+margin-top:70px;
+padding:30px;
+width:85%;
+margin-right:auto;
+margin-left:220px;
+}
+
+/* HERO IMAGE */
+
+.hero{
+position:relative;
+width:70%;
+margin:auto;
+}
+
+.hero img{
+width:100%;
+height:380px;
+object-fit:cover;
+border-radius:12px;
+}
+
+/* PLACE NAME OVER IMAGE */
+
+.place-title{
+position:absolute;
+bottom:0;
+left:0;
+width:100%;
+background:linear-gradient(transparent,rgba(0,0,0,0.7));
+color:white;
+padding:20px;
+font-size:32px;
+font-weight:bold;
+border-radius:0 0 12px 12px;
+}
+
+/* DETAILS SECTION */
+
+.details{
+margin-top:40px;
+line-height:1.8;
+}
+
+.details h3{
+color:#0a4c8a;
+margin-top:20px;
+margin-bottom:5px;
+}
+
+.details p{
+font-size:16px;
+color:#333;
+}
+    /* QUICK ACTIONS */
+
+.quick-actions{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:25px;
+margin-top:40px;
+}
+
+.action-card{
+background:white;
+border-radius:12px;
+box-shadow:0 3px 12px rgba(0,0,0,0.1);
+padding:25px;
+display:flex;
+align-items:center;
+gap:20px;
+text-decoration:none;
+color:black;
+transition:0.3s;
+}
+
+.action-card:hover{
+transform:translateY(-4px);
+box-shadow:0 10px 25px rgba(0,0,0,0.15);
+}
+
+.action-icon{
+font-size:35px;
+}
+     .action-text h3 {
+            font-size: 1.2rem;
+            color: #111827;
+            margin-bottom: 8px;
+            transition: color 0.3s;
+        }
+       .action-text h3 {
+            color: #2563eb;
+        }
+        .action-text p {
+            color: #6b7280;
+            font-size: 14px;
+        }
+/* MOBILE UI */
+
+@media (max-width:768px){
+
+.container{
+flex-direction:column;
+}
+
+.sidebar{
+width:100%;
+display:flex;
+overflow-x:auto;
+}
+
+.nav-item{
+flex:1;
+text-align:center;
+font-size:12px;
+padding:12px;
+}
+
+.main-content{
+padding:20px;
+}
+
+.emergency-table th,
+.emergency-table td{
+padding:10px;
+font-size:12px;
+}
+
+form input,
+form textarea{
+font-size:14px;
+}
+
+.star-rating{
+font-size:24px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header">
+<h1>Trichy Tourism</h1>
+<button class="back-btn" onclick="history.back()">Back</button>
+</div>
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+<a href="/home" class="home">🏠 Home</a>
+<a href="/information" class="info">📜 Information</a>
+<a href="/facilities" class="facility">🏨 Hotel & Hospital</a>
+<a href="/travel_route" class="route">🗺️ Travel & Route</a>
+<a href="/contact" class="contact">📞 Contact & Feedback</a>
+</div>
+
+<!-- CONTENT -->
+
+<div class="content">
+
+<div class="hero">
+
+<img src="{{ url_for('static', filename='images/' ~ place.images[0]) }}">
+
+<div class="place-title">
+{{ place.name }}
+</div>
+
+</div>
+
+
+<div class="details">
+
+<h3>History</h3>
+<p>{{ place.history }}</p>
+
+<h3>Timing</h3>
+<p>{{ place.timing }}</p>
+
+<h3>Ticket</h3>
+<p>{{ place.tickets }}</p>
+
+<h3>Toilet Facility</h3>
+<p>{{ place.toilet }}</p>
+
+<h3>Parking</h3>
+<p>{{ place.parking }}</p>
+
+<h3>Description</h3>
+<p>{{ place.description }}</p>
+
+</div>
+
+</div>
+
+ <!-- Quick Actions -->
+            <div class="quick-actions">
+                <a href="/facilities?place=places" class="action-card">
+                    <div class="action-icon">🏨</div>
+                    <div class="action-text">
+                        <h3>Nearby Facilities</h3>
+                        <p>Find hotels and hospitals nearby</p>
+                    </div>
+                </a>
+
+                <a href="/travel_route?place=places" class="action-card">
+                    <div class="action-icon">🧭</div>
+                    <div class="action-text">
+                        <h3>Travel & Routes</h3>
+                        <p>Get directions and transport info</p>
+                    </div>
+                </a>
+            </div>
+
+<script>
+    let index = 0;
+    const slides = document.getElementsByClassName("slide");
+
+    function showSlides() {
+        for (let i = 0; i < slides.length; i++) {
+            slides[i].style.display = "none";
+        }
+        index++;
+        if (index > slides.length) {
+            index = 1;
+        }
+        slides[index - 1].style.display = "block";
+    }
+
+    showSlides();                 // first image
+    setInterval(showSlides, 2000); // change every 2 seconds
+</script>
+
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin Dashboard</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#f4f6f9;
+margin:0;
+}
+
+.header{
+background:#1e3a8a;
+color:white;
+padding:20px;
+text-align:center;
+}
+
+.container{
+max-width:1000px;
+margin:auto;
+padding:30px;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+background:white;
+}
+
+th,td{
+padding:12px;
+border:1px solid #ddd;
+text-align:left;
+}
+
+th{
+background:#2563eb;
+color:white;
+}
+
+.logout{
+float:right;
+background:red;
+padding:8px 15px;
+color:white;
+text-decoration:none;
+border-radius:5px;
+}/* MOBILE UI */
+
+@media (max-width:768px){
+
+.container{
+flex-direction:column;
+}
+
+.sidebar{
+width:100%;
+display:flex;
+overflow-x:auto;
+}
+
+.nav-item{
+flex:1;
+text-align:center;
+font-size:12px;
+padding:12px;
+}
+
+.main-content{
+padding:20px;
+}
+
+.emergency-table th,
+.emergency-table td{
+padding:10px;
+font-size:12px;
+}
+
+form input,
+form textarea{
+font-size:14px;
+}
+
+.star-rating{
+font-size:24px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="header">
+<h2>Admin Dashboard</h2>
+<a class="logout" href="/logout">Logout</a>
+</div>
+
+<div class="container">
+
+<h3>User Feedback</h3>
+
+<table>
+
+<tr>
+<th>Name</th>
+<th>Email</th>
+<th>Rating</th>
+<th>Message</th>
+</tr>
+
+{% for f in feedback %}
+
+<tr>
+<td>{{f.name}}</td>
+<td>{{f.email}}</td>
+<td>{{f.rating}}</td>
+<td>{{f.message}}</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+</body>
+</html>

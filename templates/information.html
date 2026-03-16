@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Information</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial, sans-serif;
+    background:#f9fafb;
+}
+
+/* HEADER */
+.header{
+    background:linear-gradient(to right,#1d4ed8,#1e3a8a);
+    color:white;
+    padding:30px;
+    text-align:center;
+    position:relative;
+}
+
+.header h1{
+    font-size:2rem;
+}
+
+/* BACK BUTTON */
+.back-btn{
+    position:absolute;
+    right:20px;
+    top:30px;
+    background:white;
+    color:#0a4c8a;
+    border:none;
+    padding:8px 15px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+/* LAYOUT */
+.container{
+    display:flex;
+    min-height:calc(100vh - 96px);
+}
+
+/* SIDEBAR */
+.sidebar{
+    width:200px;
+    background:white;
+    box-shadow:2px 0 10px rgba(0,0,0,0.1);
+}
+
+.nav-item{
+    display:block;
+    padding:18px 20px;
+    color:white;
+    text-decoration:none;
+    font-weight:600;
+    font-size:14px;
+}
+
+.nav-home{background:linear-gradient(to bottom right,#4ade80,#16a34a);}
+.nav-info{background:linear-gradient(to bottom right,#60a5fa,#2563eb);}
+.nav-facilities{background:linear-gradient(to bottom right,#fb923c,#ea580c);}
+.nav-travel{background:linear-gradient(to bottom right,#f87171,#dc2626);}
+.nav-contact{background:linear-gradient(to bottom right,#a78bfa,#7c3aed);}
+
+/* MAIN CONTENT */
+.main-content{
+    flex:1;
+    padding:40px;
+}
+
+/* PAGE HEADER */
+.page-header{
+    margin-bottom:30px;
+}
+
+.page-header h1{
+    font-size:2rem;
+    color:#111827;
+}
+
+.page-header p{
+    color:#6b7280;
+    margin-top:8px;
+}
+
+/* FILTER BUTTONS */
+.filters{
+    display:flex;
+    gap:15px;
+    margin-bottom:40px;
+}
+
+.filter-btn{
+    padding:12px 24px;
+    border-radius:50px;
+    border:none;
+    font-weight:600;
+    cursor:pointer;
+}
+
+.filter-temple{background:#fed7aa;color:#9a3412;}
+.filter-dam{background:#bfdbfe;color:#1e3a8a;}
+.filter-nature{background:#bbf7d0;color:#14532d;}
+.filter-museum{background:#ddd6fe;color:#4c1d95;}
+
+/* GRID */
+.places-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:30px;
+}
+
+/* CARD */
+.card{
+    background:white;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 4px 15px rgba(0,0,0,0.08);
+    transition:0.3s;
+    cursor:pointer;
+}
+
+.card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 10px 30px rgba(0,0,0,0.15);
+}
+
+/* IMAGE SLIDER */
+.slider{
+    width:100%;
+    height:220px;
+}
+
+.slider img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+    display:none;
+}
+
+/* PLACE TITLE */
+.card h3{
+    padding:18px;
+    font-size:20px;
+    text-align:center;
+    color:#1f2937;
+}
+    /* MOBILE UI */
+
+@media (max-width:768px){
+
+.container{
+flex-direction:column;
+}
+
+.sidebar{
+width:100%;
+display:flex;
+overflow-x:auto;
+}
+
+.nav-item{
+flex:1;
+text-align:center;
+font-size:12px;
+padding:12px;
+}
+
+.main-content{
+padding:20px;
+}
+
+.emergency-table th,
+.emergency-table td{
+padding:10px;
+font-size:12px;
+}
+
+form input,
+form textarea{
+font-size:14px;
+}
+
+.star-rating{
+font-size:24px;
+}
+
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header">
+    <h1>Trichy Tourism</h1>
+    <button class="back-btn" onclick="history.back()">Back</button>
+</div>
+
+<!-- SIDEBAR -->
+
+ <div class="container">
+        <aside class="sidebar">
+            <nav>
+                 <a href="/home" class="nav-item nav-home active">🏠 Home</a>
+                <a href="/information" class="nav-item nav-info">📜 Information</a>
+                <a href="/facilities" class="nav-item nav-facilities">🏨 Hotel & Hospital</a>
+                <a href="/travel_route" class="nav-item nav-travel">🗺️ Travel & Route</a>
+                <a href="/contact" class="nav-item nav-contact">📞 Contact & Feedback</a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <div class="page-header">
+                <h1>Places to Visit in Trichy</h1>
+                <p>Explore the rich cultural and natural heritage of Tiruchirappalli</p>
+            </div>
+
+<!-- MAIN CONTENT -->
+<div class="content">
+
+    <div class="places-grid">
+        {% for key, place in places.items() %}
+        <div class="card" onclick="location.href='/place/{{ key }}'">
+
+            <div class="slider">
+    {% for img in place.images %}
+    <img src="{{ url_for('static', filename='images/' ~ img) }}" class="slide">
+    {% endfor %}
+</div>
+
+
+ <script>
+    let currentIndex = 0;
+
+    function slideAll() {
+        const allSliders = document.querySelectorAll('.slider');
+
+        allSliders.forEach(slider => {
+            const images = slider.getElementsByTagName('img');
+
+            // hide all images in this place
+            for (let i = 0; i < images.length; i++) {
+                images[i].style.display = "none";
+            }
+
+            // show correct image
+            images[currentIndex % images.length].style.display = "block";
+        });
+
+        currentIndex++;
+    }
+
+    slideAll();                    // show first image for all places
+    setInterval(slideAll, 2000);    // slide ALL places together every 2 sec
+</script>
+
+            <h3>{{ place.name }}</h3>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+ </main>
+ </div>
+
+</body>
+</html>

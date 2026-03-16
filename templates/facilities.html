@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Information</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial, sans-serif;
+    background:#f9fafb;
+}
+
+/* HEADER */
+.header{
+    background:linear-gradient(to right,#1d4ed8,#1e3a8a);
+    color:white;
+    padding:30px;
+    text-align:center;
+    position:relative;
+}
+
+.header h1{
+    font-size:2rem;
+}
+
+/* BACK BUTTON */
+.back-btn{
+    position:absolute;
+    right:20px;
+    top:30px;
+    background:white;
+    color:#0a4c8a;
+    border:none;
+    padding:8px 15px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+/* LAYOUT */
+.container{
+    display:flex;
+    min-height:calc(100vh - 96px);
+}
+
+/* SIDEBAR */
+.sidebar{
+    width:200px;
+    background:white;
+    box-shadow:2px 0 10px rgba(0,0,0,0.1);
+}
+
+.nav-item{
+    display:block;
+    padding:18px 20px;
+    color:white;
+    text-decoration:none;
+    font-weight:600;
+    font-size:14px;
+}
+
+.nav-home{background:linear-gradient(to bottom right,#4ade80,#16a34a);}
+.nav-info{background:linear-gradient(to bottom right,#60a5fa,#2563eb);}
+.nav-facilities{background:linear-gradient(to bottom right,#fb923c,#ea580c);}
+.nav-travel{background:linear-gradient(to bottom right,#f87171,#dc2626);}
+.nav-contact{background:linear-gradient(to bottom right,#a78bfa,#7c3aed);}
+
+/* CONTENT AREA */
+.content-wrapper{
+    flex:1;
+    display:flex;
+    gap:30px;
+    padding:40px;
+}
+
+/* PLACES SIDEBAR */
+.places-sidebar{
+    width:250px;
+}
+
+.places-card{
+    background:white;
+    border-radius:12px;
+    box-shadow:0 2px 10px rgba(0,0,0,0.08);
+    padding:20px;
+    position:sticky;
+    top:20px;
+}
+
+.places-card h3{
+    margin-bottom:20px;
+}
+
+.place-link{
+    display:block;
+    padding:14px 18px;
+    border-radius:8px;
+    text-decoration:none;
+    color:#374151;
+    font-weight:600;
+    margin-bottom:10px;
+}
+
+.place-link:hover{
+    background:#f3f4f6;
+}
+
+.place-link.active{
+    background:#f97316;
+    color:white;
+}
+
+/* HOTEL / HOSPITAL BUTTONS */
+.facility-box{
+    width:100%;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:15px;
+}
+
+.box{
+    width:160px;
+    padding:18px;
+    border-radius:10px;
+    text-align:center;
+    font-size:18px;
+    font-weight:bold;
+    color:white;
+    cursor:pointer;
+}
+
+.hotel{
+    background:#f59e0b;
+}
+
+.hospital{
+    background:#e11d48;
+}
+
+/* FACILITY GRID */
+.facility-container{
+    display:grid;
+    grid-template-columns:repeat(2,320px); /* fixed card width */
+    gap:25px;
+    margin-top:25px;
+    justify-content:center; /* center cards */
+}
+
+/* CARD */
+.facility-card{
+    background:white;
+    padding:20px;
+    border-radius:12px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+    text-align:center;
+    width:300px;
+}
+
+.facility-card h3{
+    color:#1e3a8a;
+    margin-bottom:10px;
+}
+
+.facility-card p{
+    font-size:14px;
+    color:#555;
+}/* MOBILE UI */
+
+@media (max-width:768px){
+
+.container{
+flex-direction:column;
+}
+
+.sidebar{
+width:100%;
+display:flex;
+overflow-x:auto;
+}
+
+.nav-item{
+flex:1;
+text-align:center;
+font-size:12px;
+padding:12px;
+}
+
+.main-content{
+padding:20px;
+}
+
+.emergency-table th,
+.emergency-table td{
+padding:10px;
+font-size:12px;
+}
+
+form input,
+form textarea{
+font-size:14px;
+}
+
+.star-rating{
+font-size:24px;
+}
+
+}
+</style>
+</head>
+<body>
+    <header class="header">
+        <h1>Trichy Tourism</h1>
+        <button class="back-btn" onclick="history.back()">Back</button>
+    </header>
+
+    <div class="container">
+        <aside class="sidebar">
+            <nav>
+                <a href="/home" class="nav-item nav-home active">🏠 Home</a>
+                <a href="/information" class="nav-item nav-info">📜 Information</a>
+                <a href="/facilities" class="nav-item nav-facilities">🏨 Hotel & Hospital</a>
+                <a href="/travel_route" class="nav-item nav-travel">🗺️ Travel & Route</a>
+                <a href="/contact" class="nav-item nav-contact">📞 Contact & Feedback</a>
+            </nav>
+        </aside>
+
+
+<div class="content-wrapper">
+            <!-- Places Sidebar -->
+            <aside class="places-sidebar">
+                <div class="places-card">
+                    <h3>Places</h3>
+
+                    <a href="/facilities/rockfort" class="place-link active">Rockfort Temple</a>
+                    <a href="/facilities/srirangam" class="place-link">Sri Ranganathaswamy Temple</a>
+                    <a href="/facilities/mukkombu" class="place-link">Mukkombu Dam</a>
+                    <a href="/facilities/butterfly" class="place-link">Butterfly Park</a>
+                    <a href="/facilities/museum" class="place-link">Rail Museum</a>
+                    <a href="/facilities/puliyancholai" class="place-link">Puliyancholai Waterfalls</a>
+
+                </div>
+            </aside>
+
+              <!-- FACILITY TABS -->
+    <div class="facility-box">
+        <div class="box hotel" onclick="showHotels()">🏨 Hotel</div>
+        <div class="box hospital" onclick="showHospitals()">🏥 Hospital</div>
+    </div>
+
+  <!-- HOTEL LIST -->
+<div id="hotels" class="facility-section" style="display:none;">
+
+    <h2>Nearby Hotels</h2>
+
+    <div class="facility-container">
+        {% for hotel in hotels %}
+        <div class="facility-card hotel-card">
+            <h3>{{ hotel.name }}</h3>
+            <p><strong>Distance:</strong> 📍 {{ hotel.distance }}</p>
+            <p><strong>Contact:</strong> ☎ {{ hotel.contact }}</p>
+        </div>
+        {% endfor %}
+    </div>
+
+</div>
+
+
+<!-- HOSPITAL LIST -->
+<div id="hospitals" class="facility-section" style="display:none;">
+
+    <h2>Nearby Hospitals</h2>
+
+    <div class="facility-container">
+        {% for hospital in hospitals %}
+        <div class="facility-card hospital-card">
+            <h3>{{ hospital.name }}</h3>
+            <p><strong>Distance:</strong> 📍 {{ hospital.distance }}</p>
+            <p><strong>Contact:</strong> ☎ {{ hospital.contact }}</p>
+        </div>
+        {% endfor %}
+    </div>
+
+</div>
+
+
+</div>
+<script>
+    function showHotels() {
+        document.getElementById("hotels").style.display = "block";
+        document.getElementById("hospitals").style.display = "none";
+    }
+
+    function showHospitals() {
+        document.getElementById("hospitals").style.display = "block";
+        document.getElementById("hotels").style.display = "none";
+    }
+</script>
+
+<script>
+    function slideUp() {
+        document.getElementById("placeList").scrollTop -= 60;
+    }
+
+    function slideDown() {
+        document.getElementById("placeList").scrollTop += 60;
+    }
+</script>
+    </div>
+</body>
+</html>
